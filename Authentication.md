@@ -1,0 +1,96 @@
+IDoT - Identification of Things
+
+The authentication can be done in many levels:
+
+* Node/Device level
+* Application level
+* User (logged in) level
+
+Authentication at the device level may not be sufficient because a hacker can get the device and install another app (or modify the existing one) to send transactions to the network.
+
+So we need device + application authentication.
+
+
+## Regarding AergoLite
+
+How to sign transactions on a safe way?
+
+How to avoid a hacker to sign it?
+
+How to store the private key?
+
+
+## Signing transaction by callback to the app
+
+maybe only if from the same process
+
+the app can check if the transaction content is the same it sent to the library
+
+the library must work in a consistent way in this case
+
+how to deal with commands that failed? probably not included...
+
+---
+
+the application itself could be code-signed, so the attacker cannot modify it
+
+can it use another app for the attack?
+
+can it send commands to this app?
+
+maybe the library can be code-signed too, and checked on load
+
+* but: they can compile another from source-code
+
+in some cases (C, C++) the library can be statically linked to the application, and code-signed
+
+---
+
+idea: generate the PK from the data present in RAM, from the execution region (because the data region can change)
+
+problem: another process can read the memory from this process or from the executable file and generate the PK
+
+---
+
+## Check
+
+Microchip created hardware for Google and Amazon IoT usage:
+
+https://www.microchip.com/design-centers/internet-of-things
+
+Securing raspberry pi with microchip:
+
+https://www.zymbit.com/securing-raspberry-pi/
+
+Citadel - identification of device by the uninitialized RAM
+
+https://www.intrinsic-id.com/products/citadel/
+
+
+Key-hiding on the ARM platform
+
+https://www.sciencedirect.com/science/article/pii/S1742287614000139
+
+Two approaches to x86 memory encryption
+
+https://lwn.net/Articles/686808/
+
+
+Linux kernel patch which provides CPU-only based encryption
+
+https://en.wikipedia.org/wiki/TRESOR#TRESOR.27s_approach
+
+
+#### TPM
+
+> One of the extremely valuable functions of a Trusted Platform Module (TPM) chip is its ability to seal a private key under the hash of the code that will use it. This means that one can create a private key which can only be read by a a piece of code that hashes to a certain value.
+>
+> By using this technology, we can essentially emulate a smart card in software: we can create a private key that can never be read; it's only possible to ask the hardware to sign a message using this key.
+
+Check TPM
+
+https://www.microchip.com/promo/sam-l10-and-l11-microcontroller-family
+
+Using a USB token or security key
+
+https://github.com/solokeys/solo
