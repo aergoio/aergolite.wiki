@@ -39,9 +39,13 @@ The SQL commands that failed are not included in the final transaction.
 
 the application itself could be code-signed, so the attacker cannot modify it
 
-can it use another app for the attack?
+can the hacker use another app for the attack?
 
-can it send commands to this app?
+can he send commands to this app?
+
+what about DLL/library injection?
+
+what about drivers or kernel modules?
 
 maybe the library can be code-signed too, and checked on load
 
@@ -98,6 +102,17 @@ Check also the SAM-L11
 
 https://www.microchip.com/promo/sam-l10-and-l11-microcontroller-family
 
+And Trustonic
+
+https://www.trustonic.com/solutions/iot-security/
+
 Using a USB token or security key
 
 https://github.com/solokeys/solo
+
+
+## Options
+
+AergoLite could be released/compiled with a "regular" security (for existing mobile, IoT and computers) and with extended/complete security (for chips that support it)
+
+This is because we cannot guarantee 100% security against hacking on most of existing devices.
