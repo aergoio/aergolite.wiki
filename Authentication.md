@@ -20,15 +20,20 @@ How to avoid a hacker to sign it?
 How to store the private key?
 
 
-## Signing transaction by callback to the app
+## Transaction signing
 
-maybe only if from the same process
+### Option 1 - the library does everything
 
-the app can check if the transaction content is the same it sent to the library
+This is easier for the developer
 
-the library must work in a consistent way in this case
 
-how to deal with commands that failed? probably not included...
+### Option 2 - the signing is done by the application
+
+Instead of the library doing the signing it could send the serialized transaction back to the application so it could check if it is the one it generated and then it could sign it.
+
+The library must work in a consistent way in this case (only with this option) otherwise the hacker could use another program to load the library with another parameter to make the signing.
+
+The SQL commands that failed are not included in the final transaction.
 
 ---
 
@@ -46,9 +51,9 @@ in some cases (C, C++) the library can be statically linked to the application, 
 
 ---
 
-idea: generate the PK from the data present in RAM, from the execution region (because the data region can change)
+Idea: generate the PK from the data present in RAM, from the code section (because the data section can change)
 
-problem: another process can read the memory from this process or from the executable file and generate the PK
+Problem: another process can read the memory from this process or from the executable file and generate the PK
 
 ---
 
@@ -88,6 +93,8 @@ https://en.wikipedia.org/wiki/TRESOR#TRESOR.27s_approach
 > By using this technology, we can essentially emulate a smart card in software: we can create a private key that can never be read; it's only possible to ask the hardware to sign a message using this key.
 
 Check TPM
+
+Check also the SAM-L11
 
 https://www.microchip.com/promo/sam-l10-and-l11-microcontroller-family
 
