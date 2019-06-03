@@ -1,4 +1,18 @@
-...
+The plugins will be able to be distributed and loaded in 3 ways:
+
+1. Bundled in the AergoLite library (either static or dynamic), compiled using native code (C, C++ and maybe Swift, Rust or any LLVM/JIT based language). Useful for platforms in which it is not easy to use dynamic libraries and for resource 
+constrained devices.
+
+2. In a separate loadable library that can be loaded using the SQLite's `load_extension()` SQL function:
+```
+SELECT load_extension('aergolite-mini-raft-consensus')
+```
+
+3. For interpreted languages (Javascript, Python, Lua...) the application can contain the code for the plugin.
+In this case it must register the plugin interface before opening the database.
+It is done using an exported function that can be called via ctypes (Python) or node-ffi (node.js)
+before starting the SQLite wrapper.
+
 
 
 ## Registering the plugin
