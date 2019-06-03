@@ -1,4 +1,4 @@
-The plugin must create and run on a separate thread.
+...
 
 
 ## Registering the plugin
@@ -36,7 +36,7 @@ It must:
 
 * Allocate a new object to store information for this instance
 * Store the aergolite instance reference on the new allocated object
-* Create a worker thread
+* Create a worker thread for this instance
 * Return a pointer/handle that the core will use on the other callbacks
 
 ```C
@@ -53,16 +53,13 @@ void plugin_end(void* plugin_instance)
 
 ## -> On_new_local_transaction
 
-The application executed a new database transaction that was successfully committed. ~The core is notifying the plugin about that.~
+The application executed a new database transaction that was successfully committed.
 
 The plugin method should just send a notification to its worker thread and it must return as fast as possible.
 
 The worker thread, once received the notification, must:
 
 * Process its queue of local transactions that must be sent to other nodes
-* xxx
-
-xxx
 
 ```C
 void on_new_local_transaction(void* plugin_instance)
