@@ -190,32 +190,32 @@ void aergolite_update_local_transaction(aergolite *this_node, int64 tid, int acc
 ```
 
 
-## aergolite_get_next_blockchain_txn
+## aergolite_get_next_blockchain_transaction
 
 Retrieve the next transaction from the blockchain given the previous transaction id.
 
 ```C
-int aergolite_get_next_blockchain_txn(
+int aergolite_get_next_blockchain_transaction(
   aergolite *this_node, int64 prev_tid, int64 *ptid, void **plist, int *pnode_id
 );
 ```
 
 
-## aergolite_get_last_blockchain_tid
+## aergolite_get_last_blockchain_transaction_id
 
 Returns the last transaction id included in the blockchain
 
 ```C
-int64 aergolite_get_last_blockchain_tid(aergolite *this_node);
+int64 aergolite_get_last_blockchain_transaction_id(aergolite *this_node);
 ```
 
 
-## aergolite_get_num_blockchain_txns
+## aergolite_get_num_blockchain_transactions
 
 Returns the number of transactions on the blockchain
 
 ```C
-int aergolite_get_num_blockchain_txns(aergolite *this_node);
+int aergolite_get_num_blockchain_transactions(aergolite *this_node);
 ```
 
 
