@@ -124,10 +124,20 @@ Using a USB token or security key
 
 https://github.com/solokeys/solo
 
+Espressif ESP32
+
+https://medium.com/the-esp-journal/understanding-esp32s-security-features-14483e465724
+
+https://docs.espressif.com/projects/esp-idf/en/latest/security/secure-boot.html
+
 
 ## Partnership
 
-Study opportunity of partnership with ARM, Trustonic, TrustKernel, Samsung (Knox) and Microchip
+We can analyze the opportunity of partnership with:
+
+* Either ARM, Trustonic, TrustKernel or Samsung (Knox)
+* Microchip
+* Espressif
 
 
 ## Options
