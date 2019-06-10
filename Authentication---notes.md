@@ -98,9 +98,13 @@ https://en.wikipedia.org/wiki/TRESOR#TRESOR.27s_approach
 
 Check TPM
 
-Check also the SAM-L11
+Microchip SAM-L11
 
 https://www.microchip.com/promo/sam-l10-and-l11-microcontroller-family
+
+STM
+
+https://www.st.com/en/microcontrollers-microprocessors/stm32l5-series.html
 
 Trustonic (ARM, Gemalto and Giesecke & Devrient)
 
