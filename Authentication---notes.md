@@ -102,17 +102,30 @@ Check also the SAM-L11
 
 https://www.microchip.com/promo/sam-l10-and-l11-microcontroller-family
 
-And Trustonic
+Trustonic (ARM, Gemalto and Giesecke & Devrient)
 
 https://www.trustonic.com/solutions/iot-security/
+
+TrustKernel T6 (open source)
+
+https://www.trustkernel.com/en/products/tee/t6.html
+
+Samsung Knox
+
+https://en.wikipedia.org/wiki/Samsung_Knox
+
+https://www.samsungknox.com/en
 
 Using a USB token or security key
 
 https://github.com/solokeys/solo
 
 
+## Partnership
+
+Study opportunity of partnership with ARM, Trustonic, TrustKernel, Samsung (Knox) and Microchip
+
+
 ## Options
 
 AergoLite could be released/compiled with a "regular" security (for existing mobile, IoT and computers) and with extended/complete security (for chips that support it)
-
-This is because we cannot guarantee 100% security against hacking on most of existing devices.
