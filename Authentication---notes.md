@@ -61,7 +61,48 @@ Problem: another process can read the memory from this process or from the execu
 
 ---
 
-## Check
+# Check
+
+## ARM
+
+ARM TrustZone
+
+https://developer.arm.com/ip-products/security-ip/trustzone
+
+Key-hiding on the ARM platform
+
+https://www.sciencedirect.com/science/article/pii/S1742287614000139
+
+TrustKernel T6 (open source)
+
+https://www.trustkernel.com/en/products/tee/t6.html
+
+Trustonic (ARM, Gemalto and Giesecke & Devrient)
+
+https://www.trustonic.com/solutions/iot-security/
+
+Samsung Knox
+
+https://en.wikipedia.org/wiki/Samsung_Knox
+
+https://www.samsungknox.com/en
+
+
+## AMD
+
+Uses the ARM TrustZone
+
+Secure Memory Encryption (SME)
+
+
+## Intel
+
+Many security features
+
+https://www.intel.com/content/www/us/en/security/hardware/hardware-security-essentials-solution-brief.html
+
+
+## Microcontrollers
 
 Microchip created hardware for Google and Amazon IoT usage:
 
@@ -71,33 +112,6 @@ Securing raspberry pi with microchip:
 
 https://www.zymbit.com/securing-raspberry-pi/
 
-Citadel - identification of device by the uninitialized RAM
-
-https://www.intrinsic-id.com/products/citadel/
-
-
-Key-hiding on the ARM platform
-
-https://www.sciencedirect.com/science/article/pii/S1742287614000139
-
-Two approaches to x86 memory encryption
-
-https://lwn.net/Articles/686808/
-
-
-Linux kernel patch which provides CPU-only based encryption
-
-https://en.wikipedia.org/wiki/TRESOR#TRESOR.27s_approach
-
-
-#### TPM
-
-> One of the extremely valuable functions of a Trusted Platform Module (TPM) chip is its ability to seal a private key under the hash of the code that will use it. This means that one can create a private key which can only be read by a a piece of code that hashes to a certain value.
->
-> By using this technology, we can essentially emulate a smart card in software: we can create a private key that can never be read; it's only possible to ask the hardware to sign a message using this key.
-
-Check TPM
-
 Microchip SAM-L11
 
 https://www.microchip.com/promo/sam-l10-and-l11-microcontroller-family
@@ -106,29 +120,38 @@ STM
 
 https://www.st.com/en/microcontrollers-microprocessors/stm32l5-series.html
 
-Trustonic (ARM, Gemalto and Giesecke & Devrient)
-
-https://www.trustonic.com/solutions/iot-security/
-
-TrustKernel T6 (open source)
-
-https://www.trustkernel.com/en/products/tee/t6.html
-
-Samsung Knox
-
-https://en.wikipedia.org/wiki/Samsung_Knox
-
-https://www.samsungknox.com/en
-
-Using a USB token or security key
-
-https://github.com/solokeys/solo
-
 Espressif ESP32
 
 https://medium.com/the-esp-journal/understanding-esp32s-security-features-14483e465724
 
 https://docs.espressif.com/projects/esp-idf/en/latest/security/secure-boot.html
+
+
+Citadel - identification of device by the uninitialized RAM
+
+https://www.intrinsic-id.com/products/citadel/
+
+
+## Mixed
+
+Two approaches to x86 memory encryption
+
+https://lwn.net/Articles/686808/
+
+Linux kernel patch which provides CPU-only based encryption
+
+https://en.wikipedia.org/wiki/TRESOR#TRESOR.27s_approach
+
+Using a USB token or security key
+
+https://github.com/solokeys/solo
+
+
+#### TPM
+
+> One of the extremely valuable functions of a Trusted Platform Module (TPM) chip is its ability to seal a private key under the hash of the code that will use it. This means that one can create a private key which can only be read by a a piece of code that hashes to a certain value.
+>
+> By using this technology, we can essentially emulate a smart card in software: we can create a private key that can never be read; it's only possible to ask the hardware to sign a message using this key.
 
 
 ## Partnership
