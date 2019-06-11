@@ -69,6 +69,8 @@ Notice that if the attacker is able to do this, it would also be able to rewrite
 
 ## Notes
 
+Consider that in AergoLite if there are no new transactions being generated, there are no new blocks being generated too (minimal network resource consumption).
+
 So AergoLite would have 3 modes of operation related to data pruning (excluding #3):
 
 1. Keep all the blocks and transactions
