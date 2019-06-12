@@ -16,7 +16,7 @@ On blockchains that use proof-of-work the immutability of the blockchain is reac
 
 On systems that use another consensus protocol, like proof-of-stake, the chaining appears to not bring immutability. The security of the database state is guaranteed by the last block that reached absolute finality (with enough signatures from the verifiers).
 
-The above statement is confirmed by the pruning of older blocks implemented on Hyperledger and in a more radical way by the use of only a single zero-knowledge proof on the Coda protocol.
+The above statement is confirmed by the discarding of older blocks implemented on Hyperledger and in a more radical way by the use of only a single zero-knowledge proof on the Coda protocol to secure the database state (no chain of blocks).
 
 
 ## Proposal
