@@ -20,20 +20,22 @@ At this point AergoLite can be released for testing
 
 ## Second phase
 
-4. apply modified WAL branching with better performance
+4. review code, enhance error checking, tests...
+
+5. apply modified WAL branching with better performance
 
    this is just a performance enhancement. it is not so important now but when done the db files will be non compatible with previous version
 
    so maybe it is better to implement it before releasing the production ready version, to avoid updates with db migration later
 
-5. apply singe WAL for 2 db files (atomic update on 2 dbs)
+6. apply singe WAL for 2 db files (atomic update on 2 dbs)
 
    useful for avoiding db corruption, but can be implemented later (maybe not so important)
 
-6. PITR? (block WAL checkpoint + WAL truncation)
+7. PITR? (block WAL checkpoint + WAL truncation)
 
    maybe not needed. it could be useful with Raft but possibly overcomed with the new concept
 
-7. additional features
+8. additional features
 
    later
