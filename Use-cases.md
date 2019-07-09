@@ -25,6 +25,13 @@ The trucks, people and robots making delivery can be out of reach of connectivit
 Maybe this use case requires the next version of AergoLite, with support for many thousands of devices.
 
 
+## Agriculture
+
+Harvesters tracking information about themselves can share a common database and communicate just locally in the field (LoRa, WiFi, RF) without a central server.
+
+Automated robots in agriculture can use the same.
+
+
 ## ...
 
 Search more cases for:
