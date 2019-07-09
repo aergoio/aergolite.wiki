@@ -17,6 +17,10 @@ Having on the db (AergoLite):
 
 It is a good example of an application in which the devices should work even when off-line. If the connectivity between then is down they can still access the table of allowed people or vehicles and record new accesses locally. When the connectivity is reestablished the node will synchronize its local database with its peers, all following node authorization with private key signing of transactions and consensus between the nodes on the final state of the database.
 
+Good for schools, universities, organizations, public and private institutions. All that use more than one device for the access control.
+
+This also includes access control on events/shows that take place far from the city. AergoLite could also be used on handheld devices used for reading tickets or bracelets.
+
 
 ## Product delivery
 
@@ -45,3 +49,4 @@ Search more cases for:
 * Education
 * Industry (automation)
 * Mobile Apps
+
