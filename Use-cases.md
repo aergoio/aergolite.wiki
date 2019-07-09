@@ -36,10 +36,44 @@ Harvesters tracking information about themselves can share a common database and
 Automated robots in agriculture can use the same.
 
 
+## Ships and airplanes
+
+Databases on ships and airplanes that must be synchronized to a central system for data analytics and reporting.
+
+
+## Drones
+
+Drones making work on the field can synchronize their data between themselves instead of a central server.
+
+
 ## Mobile Apps
 
 Applications on mobile apps that should work even when off-line and require synchronization of data between them, but just for a private group of allowed users/devices.
 
+
+## Self-service machines
+
+Those who accept cash and coins can work off-line. The collected data can be shared between themselves and them synchronized to a central db for reports.
+
+
+---
+
+# For AergoLite version 2
+
+
+## Electric car chargers
+
+They must work even when off-line, and they must track how much energy was served.
+
+
+## Water and electricity meters
+
+Always measuring, even when off-line. Then they need to share its measurements with the company.
+
+
+## Park meters
+
+Must work when off-line. The data can be collected on the company for analytics.
 
 
 ## ...
