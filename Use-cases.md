@@ -36,6 +36,12 @@ Harvesters tracking information about themselves can share a common database and
 Automated robots in agriculture can use the same.
 
 
+## Mobile Apps
+
+Applications on mobile apps that should work even when off-line and require synchronization of data between them, but just for a private group of allowed users/devices.
+
+
+
 ## ...
 
 Search more cases for:
