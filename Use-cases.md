@@ -18,6 +18,13 @@ Having on the db (AergoLite):
 It is a good example of an application in which the devices should work even when off-line. If the connectivity between then is down they can still access the table of allowed people or vehicles and record new accesses locally. When the connectivity is reestablished the node will synchronize its local database with its peers, all following node authorization with private key signing of transactions and consensus between the nodes on the final state of the database.
 
 
+## Product delivery
+
+The trucks, people and robots making delivery can be out of reach of connectivity but still require to store information about which products were delivered.
+
+Maybe this use case requires the next version of AergoLite, with support for many thousands of devices.
+
+
 ## ...
 
 Search more cases for:
