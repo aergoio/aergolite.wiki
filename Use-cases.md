@@ -95,3 +95,10 @@ Search more cases for:
 * Industry (automation)
 * Mobile Apps
 
+
+
+# Use cases for on-line devices
+
+If the devices have a requirement to only work if they are on-line then AergoLite may not be needed.
+
+In these cases the devices can communicate with a private Aergo network in a client/server way. They can even use the public Aergo network.
