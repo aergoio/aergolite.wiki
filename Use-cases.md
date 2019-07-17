@@ -22,11 +22,14 @@ Good for schools, universities, organizations, public and private institutions. 
 This also includes access control on events/shows that take place far from the city. AergoLite could also be used on handheld devices used for reading tickets or bracelets.
 
 
+## Smart logistics
+
+Those robots at Amazon and similar logistics companies cannot stop, so instead of a central brain they could use a distributed db on each robot.
+
+
 ## Product delivery
 
 The trucks, people and robots making delivery can be out of reach of connectivity but still require to store information about which products were delivered.
-
-Maybe this use case requires the next version of AergoLite, with support for many thousands of devices.
 
 
 ## Agriculture
