@@ -61,6 +61,11 @@ Those who accept cash and coins can work off-line. The collected data can be sha
 Applications on mobile apps that should work even when off-line and require synchronization of data between them, but just for a private group of allowed users/devices.
 
 
+## dApps
+
+Distributed systems with support for relational data could be easily created with AergoLite
+
+
 ---
 
 # For AergoLite version 2
