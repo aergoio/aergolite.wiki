@@ -68,6 +68,8 @@ Applications on mobile apps that should work even when off-line and require sync
 
 Distributed systems with support for relational data could be easily created with AergoLite
 
+Either native or web dApps.
+
 
 ---
 
@@ -96,7 +98,8 @@ Search more cases for:
 * Energy
 * Food
 * Health
-* Transportation (incl. public), logistics and delivery
+* Transportation (cars, trucks, buses, trains, ships, robots - autonomous or not)
+* Logistics and delivery
 * Supply chain
 * Security
 * Education
