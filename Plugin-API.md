@@ -155,93 +155,187 @@ int aergolite_store_and_empty_local_db(aergolite *this_node);
 ```
 
 
-## aergolite_get_next_local_transaction
+## aergolite_load_current_state
 
-Retrieve the next transaction from the local queue that was not yet processed.
+Load the local database, the current state agreement (last block) and verify the database integrity based on the agreed db state.
 
-The plugin should transfer it to its leader or peers and then flag that it was processed once it receives an ACK from the leader or peers.
-
-It will write the transaction id in the given pointer and a `binn` map with transaction data.
+Returns the last block information in the case of success.
 
 ```C
-int aergolite_get_next_local_transaction(aergolite *this_node, int64 *ptid, binn **plog);
+SQLITE_API int aergolite_load_current_state(
+  aergolite *this_node,
+  int64 *pblock_height,
+  void **pheader,
+  void **pbody,
+  void **psignatures
+);
+```
+
+## aergolite_begin_state_update
+
+Begin the process of updating the local database with data retrieved from a peer
+
+```C
+SQLITE_API int aergolite_begin_state_update(aergolite* this_node);
+```
+
+## aergolite_update_db_page
+
+Update a database page with content received from a peer
+
+```C
+SQLITE_API int aergolite_update_db_page(aergolite* this_node, uint32_t pgno, char *data, int size);
+```
+
+## aergolite_apply_state_update
+
+Apply the database state update with data received from the peer: the block header, the signatures and the list of modified pages.
+
+```C
+SQLITE_API int aergolite_apply_state_update(aergolite* this_node, void *header, void *signatures, void *modified_pages);
+```
+
+
+## aergolite_cancel_state_update
+
+Cancel the process of state update
+
+```C
+SQLITE_API void aergolite_cancel_state_update(aergolite* this_node);
+```
+
+---
+
+## aergolite_begin_state_read
+
+Start the process of reading the local database state
+
+```C
+SQLITE_API int aergolite_begin_state_read(aergolite* this_node);
+```
+
+
+## aergolite_get_modified_pages
+
+Retrieves the list of modified pages since height `from`
+
+```C
+SQLITE_API int aergolite_get_modified_pages(aergolite* this_node, int64 from, int64 to, binn **plist);
+```
+
+
+## aergolite_get_db_page
+
+Load the database page data into memory
+
+```C
+SQLITE_API int aergolite_get_db_page(aergolite* this_node, uint32_t pgno, void *data, int *psize);
+```
+
+
+## aergolite_end_state_read
+
+End the process of reading the local database state
+
+```C
+SQLITE_API int aergolite_end_state_read(aergolite* this_node);
+```
+
+---
+
+## aergolite_get_node_last_nonce
+
+Retrieve the local node's last nonce
+
+```C
+SQLITE_API int64 aergolite_get_node_last_nonce(aergolite *this_node);
+```
+
+
+## aergolite_get_local_transaction
+
+Retrieve a transaction from the local queue.
+
+If the `nonce` is set to 0, it will retrieve the first transaction that was not yet processed.
+
+Subsequent calls can specify the nonce.
+
+It will write the transaction nonce in the given pointer and return a `binn` map with transaction data.
+
+The plugin should transfer the local transaction to its leader or peers.
+
+```C
+int aergolite_get_local_transaction(aergolite *this_node, int64 *pnonce, binn **plog);
+```
+
+
+## aergolite_get_transaction_id
+
+Returns a transaction id based on the node id and the nonce
+
+```C
+SQLITE_API int64 aergolite_get_transaction_id(int node_id, int64 nonce);
+```
+
+
+## aergolite_execute_transaction
+
+Used when creating or applying a new block
+
+```C
+SQLITE_API int aergolite_execute_transaction(
+  aergolite *this_node, int node_id, int64 nonce, void *list
+);
 ```
 
 
 ## aergolite_free_transaction
 
-Release the `binn` map object containing the transaction
+Release the `binn` map object containing the local transaction
 
 ```C
 void aergolite_free_transaction(binn *log);
 ```
 
+---
 
-## aergolite_update_local_transaction
+## aergolite_begin_block
 
-Inform the AergoLite core that the local transaction was processed by the leader or peers.
-
-This must be done after receiving the ACK message from them.
-
-It must include the information whether the transaction was accepted or rejected.
+Start the process of creating or applying a new block
 
 ```C
-void aergolite_update_local_transaction(aergolite *this_node, int64 tid, int accepted);
+SQLITE_API int aergolite_begin_block(aergolite *this_node);
 ```
 
 
-## aergolite_get_next_blockchain_transaction
+## aergolite_create_block
 
-Retrieve the next transaction from the blockchain given the previous transaction id.
+Creates a new block
 
 ```C
-int aergolite_get_next_blockchain_transaction(
-  aergolite *this_node, int64 prev_tid, int64 *ptid, void **plist, int *pnode_id
-);
+SQLITE_API int aergolite_create_block(aergolite *this_node, void **pheader, void **pbody);
 ```
 
 
-## aergolite_get_last_blockchain_transaction_id
+## aergolite_apply_block
 
-Returns the last transaction id included in the blockchain
+Applies a block on the local blockchain
 
 ```C
-int64 aergolite_get_last_blockchain_transaction_id(aergolite *this_node);
+SQLITE_API int aergolite_apply_block(aergolite *this_node, void *header, void *body, void *signatures);
 ```
 
 
-## aergolite_get_num_blockchain_transactions
+## aergolite_rollback_block
 
-Returns the number of transactions on the blockchain
+Cancel the process of creating or applying a new block
 
 ```C
-int aergolite_get_num_blockchain_transactions(aergolite *this_node);
+SQLITE_API int aergolite_rollback_block(aergolite *this_node);
 ```
 
 
-## aergolite_check_transaction_in_blockchain
-
-Check if a given transaction is present in the blockchain
-
-```C
-int aergolite_check_transaction_in_blockchain(
-  aergolite *this_node, int64 tid, BOOL *ppresent
-);
-```
-
-
-## aergolite_execute_transaction_on_blockchain
-
-Executes/includes a transaction on the local blockchain
-
-It will return the calculated hash
-
-```C
-int aergolite_execute_transaction_on_blockchain(
-  aergolite *this_node, int node_id, int64 tid, void *list, uchar *hash
-);
-```
-
+---
 
 ## aergolite_get_blockchain_status
 
