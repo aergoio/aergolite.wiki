@@ -22,6 +22,13 @@ Good for schools, universities, organizations, public and private institutions. 
 This also includes access control on events/shows that take place far from the city. AergoLite could also be used on handheld devices used for reading tickets or bracelets.
 
 
+## Supermarkets
+
+The points-of-sale can continue operating (recording sales) even when the network connection drops. They already have all the data for reading (products, promotions...) and can write the new sales to the local database. When the connection is reestablished the local sales are sent to the network and included in the distributed database.
+
+There is no single point-of-failure when using AergoLite on supermarkets. Each node can continue operating at least for a few hours or as long as the products table is not updated on the network.
+
+
 ## Smart logistics
 
 Those robots at Amazon and similar logistics companies cannot stop, so instead of a central brain they could use a distributed db on each robot.
