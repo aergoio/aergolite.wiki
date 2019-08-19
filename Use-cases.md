@@ -93,7 +93,7 @@ They must work even when off-line, and they must track how much energy was serve
 Always measuring, even when off-line. Then they need to share its measurements with the company.
 
 
-## Park meters
+## Parking meters
 
 Must work when off-line. The data can be collected on the company for analytics.
 
