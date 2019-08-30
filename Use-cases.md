@@ -83,14 +83,14 @@ Either native or web dApps.
 # For AergoLite version 2
 
 
+## Water, gas and electricity meters
+
+Always measuring, even when off-line. Then they need to share its measurements with the company.
+
+
 ## Electric car chargers
 
 They must work even when off-line, and they must track how much energy was served.
-
-
-## Water and electricity meters
-
-Always measuring, even when off-line. Then they need to share its measurements with the company.
 
 
 ## Parking meters
