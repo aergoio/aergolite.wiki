@@ -18,13 +18,13 @@ wget litesync.io/json-20140107.jar
 Linux and Mac:
 
 ```
-java -classpath ".:sqlite-jdbc-3.15.1.jar:json-20140107.jar" $1
+java -classpath ".:sqlite-jdbc-3.15.1.jar:json-20140107.jar" <your_class>
 ```
 
 Windows:
 
 ```
-java -classpath ".;sqlite-jdbc-3.15.1.jar;json-20140107.jar" %1
+java -classpath ".;sqlite-jdbc-3.15.1.jar;json-20140107.jar" <your_class>
 ```
 
 
