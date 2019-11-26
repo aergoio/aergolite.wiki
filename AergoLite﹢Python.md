@@ -42,22 +42,43 @@ objdump -p /usr/lib/python2.7/lib-dynload/_sqlite3.so | grep RPATH
 
 ## Mac
 
-Change the SQLite library path in the wrapper:
+The OSX does not allow to modify the pre-installed Python libraries so we need to install another copy of sqlite3 module from [here](https://github.com/ghaering/pysqlite)
+
+After installing it, change the SQLite library path in the wrapper:
 
 ```
-sudo install_name_tool -change /usr/lib/libsqlite3.dylib /usr/local/lib/aergolite/libsqlite3.dylib /usr/lib/python2.7/lib-dynload/_sqlite3.so
+sudo install_name_tool -change /usr/lib/libsqlite3.dylib /usr/local/lib/aergolite/libsqlite3.dylib /Library/Python/2.7/site-packages/pysqlite2/_sqlite3.so
 ```
 
 Or:
 
 ```
-sudo install_name_tool -change /usr/lib/libsqlite3.dylib /usr/local/lib/libaergolite.dylib /usr/lib/python2.7/lib-dynload/_sqlite3.so
+sudo install_name_tool -change /usr/lib/libsqlite3.dylib /usr/local/lib/libaergolite.dylib /Library/Python/2.7/site-packages/pysqlite2/_sqlite3.so
 ```
 
 To check if it worked:
 
 ```
 otool -L /usr/lib/python2.7/lib-dynload/_sqlite3.so
+```
+
+This is a recommended start for a Python script running on Mac:
+
+```python
+import platform
+
+if platform.system() == "Darwin":
+    import pysqlite2.dbapi2 as sqlite3
+else:
+    import sqlite3
+
+sqlite_version = "3.27.2"
+
+if sqlite3.sqlite_version != sqlite_version:
+    print "wrong SQLite version. expected: " + sqlite_version + " found: " + sqlite3.sqlite_version
+    import sys
+    sys.exit(1)
+
 ```
 
 
