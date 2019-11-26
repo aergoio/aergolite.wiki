@@ -76,3 +76,34 @@ Example code:
 import sqlite3
 conn = sqlite3.connect('file:data.db?blockchain=on&discovery=tcp://ip_address:port')
 ```
+
+Signing a transaction from the blockchain admin:
+
+```python
+def on_sign_transaction(data):
+  print "txn to be signed: " + data
+  signature = sign(data, privkey)
+  return hex(pubkey) + ":" + hex(signature)
+
+con.create_function("sign_transaction", 1, on_sign_transaction)
+```
+
+Receiving a notification of a processed transaction:
+
+```python
+def on_processed_transaction(nonce, status):
+  print "transaction " + str(nonce) + ": " + status
+  return None
+
+con.create_function("transaction_notification", 2, on_processed_transaction)
+```
+
+Receiving notification of local db update:
+
+```python
+def on_db_update(arg):
+  print "update received"
+  return None
+
+con.create_function("update_notification", 1, on_db_update)
+```
