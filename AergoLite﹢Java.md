@@ -62,7 +62,7 @@ public class Node2 {
       System.setProperty("org.sqlite.lib.name", "libsqlitejdbc.jnilib");
 
       // create a database connection
-      String uri = "file:data.db?blockchain=on&discovery=tcp://127.0.0.1:1234";
+      String uri = "file:data.db?blockchain=on&discovery=127.0.0.1:1234";
       connection = DriverManager.getConnection("jdbc:sqlite:" + uri);
 
       // print some text
