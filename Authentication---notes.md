@@ -152,17 +152,3 @@ https://github.com/solokeys/solo
 > One of the extremely valuable functions of a Trusted Platform Module (TPM) chip is its ability to seal a private key under the hash of the code that will use it. This means that one can create a private key which can only be read by a a piece of code that hashes to a certain value.
 >
 > By using this technology, we can essentially emulate a smart card in software: we can create a private key that can never be read; it's only possible to ask the hardware to sign a message using this key.
-
-
-## Partnership
-
-We can analyze the opportunity of partnership with:
-
-* Either ARM, Trustonic, TrustKernel or Samsung (Knox)
-* Microchip
-* Espressif
-
-
-## Options
-
-AergoLite could be released/compiled with a "regular" security (for existing mobile, IoT and computers) and with extended/complete security (for chips that support it)
