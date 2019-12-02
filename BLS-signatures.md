@@ -1,6 +1,6 @@
-A secure implementation of BLS signature that supports aggregation would be required for the new blockchain or state agreement protocol.
+A secure implementation of BLS signatures that supports aggregation would be useful for AergoLite.
 
-The ideal implementation would be in native code (C or C++) with no dependencies, so it could be easily ported to microcontrollers.
+The ideal implementation would be in native code (C or C++) with no dependencies.
 
 Ethereum 2.0, Zcash and Chia intend to use it for short-medium term, and later migrate to STARKs.
 
