@@ -89,7 +89,7 @@ if sqlite3.sqlite_version != sqlite_version:
     import sys
     sys.exit(1)
 
-conn = sqlite3.connect('file:data.db?blockchain=on&discovery=tcp://ip_address:port')
+conn = sqlite3.connect('file:data.db?blockchain=on&discovery=ip_address:port')
 ```
 
 Signing a transaction from the blockchain admin:
