@@ -51,13 +51,12 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import org.json.*;
 
-public class Node2
-{
-  public static void main(String[] args)
-  {
+public class Node2 {
+
+  public static void main(String[] args) {
     Connection connection = null;
-    try
-    {
+
+    try {
       // set the path to and name of the generated native driver
       System.setProperty("org.sqlite.lib.path", "/path/to/libsqlitejdbc");
       System.setProperty("org.sqlite.lib.name", "libsqlitejdbc.jnilib");
@@ -85,8 +84,7 @@ public class Node2
       System.out.println("block 2 applied. listing devices");
 
       ResultSet rs = statement.executeQuery("select * from devices");
-      while(rs.next())
-      {
+      while (rs.next()) {
         // read the result set
         System.out.println("name = " + rs.getString("name"));
         System.out.println("id = " + rs.getInt("id"));
@@ -95,23 +93,17 @@ public class Node2
       // keep the app open
       while (true) { Thread.sleep(1000); }
     }
-    catch (SQLException e)
-    {
+    catch (SQLException e) {
       System.err.println(e.getMessage());
     }
-    catch (Exception e)
-    {
+    catch (Exception e) {
       System.out.println(e);
     }
-    finally
-    {
-      try
-      {
-        if(connection != null)
-          connection.close();
+    finally {
+      try {
+        if (connection != null) connection.close();
       }
-      catch (SQLException e)
-      {
+      catch (SQLException e) {
         // connection close failed.
         System.err.println(e);
       }
