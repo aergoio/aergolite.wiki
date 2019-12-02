@@ -111,3 +111,43 @@ public class Node2 {
   }
 }
 ```
+
+Signing a transaction from the blockchain admin:
+
+```java
+      Function.create(connection, "sign_transaction", new Function() {
+        protected void xFunc() {
+          String txn = value_text(0);
+          System.out.println("txn to be signed: " + txn);
+          byte[] signature = sign(txn, privkey);
+          result(bytesToHex(pubkey) + ":" + bytesToHex(signature));
+        }
+        private byte[] sign(String data, byte[] pk) {
+          return ...;  // it must use the secp256k1 elliptic curve
+        }
+      });
+```
+
+Receiving a notification of a processed transaction:
+
+```java
+      Function.create(connection, "transaction_notification", new Function() {
+        protected void xFunc() {
+          long nonce = value_long(0);
+          String status = value_text(1);
+          System.out.println("transaction " + nonce + ": " + status);
+          result();
+        }
+      });
+```
+
+Receiving notification of local db update:
+
+```java
+      Function.create(connection, "update_notification", new Function() {
+        protected void xFunc() {
+          System.out.println("update received");
+          result();
+        }
+      });
+```
