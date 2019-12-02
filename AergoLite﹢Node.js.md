@@ -78,3 +78,31 @@ const db = require('better-sqlite3')(uri, options);
 const res = db.prepare('PRAGMA blockchain_status').get();
 console.log(res);
 ```
+
+Signing a transaction from the blockchain admin:
+
+```node.js
+db.function('sign_transaction', function(data){
+  console.log("txn to be signed:", data)
+  var signature = sign(data, privkey)
+  return pubkey.toString('hex') + ':' + signature.toString('hex')
+});
+```
+
+Receiving a notification of a processed transaction:
+
+```node.js
+db.function('transaction_notification', function(nonce, status){
+  console.log("transaction " + nonce.toString() + ": " + status)
+  return null
+});
+```
+
+Receiving notification of local db update:
+
+```node.js
+db.function('update_notification', function(unused){
+  console.log("update received")
+  return null
+});
+```
