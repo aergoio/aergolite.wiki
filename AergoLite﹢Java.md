@@ -1,5 +1,3 @@
---- DRAFT ---
-
 We can use a modified version of the [SQLite JDBC Driver](https://github.com/xerial/sqlite-jdbc) to interface with AergoLite
 
 Here are the steps to use it:
@@ -8,23 +6,38 @@ Here are the steps to use it:
 
 2. Download the modified JDBC driver
 
-```
-wget litesync.io/sqlite-jdbc-3.15.1.jar
-wget litesync.io/json-20140107.jar
-```
+The `jar` file can be downloaded from [here](https://github.com/Willena/sqlite-jdbc-crypt/releases)
 
-3. Run your java application using a command line like this:
+You may also need the [JSON parser](http://litesync.io/json-20140107.jar)
 
-Linux and Mac:
+Put them on the same folder as your java/class files.
 
-```
-java -classpath ".:sqlite-jdbc-3.15.1.jar:json-20140107.jar" <your_class>
-```
-
-Windows:
+3. Compile a native AergoLite wrapper
 
 ```
-java -classpath ".;sqlite-jdbc-3.15.1.jar;json-20140107.jar" <your_class>
+cd aergolite
+make amalgamation
+cd ..
+git clone --depth=1 https://github.com/aergoio/aergolite-jdbc
+cd aergolite-jdbc
+make native SQLITE_SOURCE="/path/to/aergolite/amalgamation"
+cd ..
+```
+
+4. Compile and run your java application
+
+On Linux and Mac:
+
+```
+javac -classpath ".:sqlite-jdbc-3.30.1.jar:json-20140107.jar" <your_app.java>
+java -classpath ".:sqlite-jdbc-3.30.1.jar:json-20140107.jar" <your_app>
+```
+
+On Windows:
+
+```
+javac -classpath ".;sqlite-jdbc-3.30.1.jar;json-20140107.jar" <your_app.java>
+java -classpath ".;sqlite-jdbc-3.30.1.jar;json-20140107.jar" <your_app>
 ```
 
 
@@ -45,6 +58,9 @@ public class Node2
     Connection connection = null;
     try
     {
+      // set the path to and name of the generated native driver
+      System.setProperty("org.sqlite.lib.path", "/path/to/libsqlitejdbc");
+      System.setProperty("org.sqlite.lib.name", "libsqlitejdbc.jnilib");
 
       // create a database connection
       String uri = "file:data.db?blockchain=on&discovery=tcp://127.0.0.1:1234";
