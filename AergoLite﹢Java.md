@@ -2,9 +2,9 @@ We can use a modified version of the [SQLite JDBC Driver](https://github.com/xer
 
 Here are the steps to use it:
 
-1. Install AergoLite on your computer
+### 1. Install AergoLite on your computer
 
-2. Download the modified JDBC driver
+### 2. Download the modified JDBC driver
 
 The `jar` file can be downloaded from [here](https://github.com/Willena/sqlite-jdbc-crypt/releases)
 
@@ -12,7 +12,7 @@ You may also need the [JSON parser](http://litesync.io/json-20140107.jar)
 
 Put them on the same folder as your java/class files.
 
-3. Compile a native AergoLite wrapper
+### 3. Compile a native AergoLite wrapper
 
 ```
 cd aergolite
@@ -24,7 +24,7 @@ make native SQLITE_SOURCE="/path/to/aergolite/amalgamation"
 cd ..
 ```
 
-4. Compile and run your java application
+### 4. Compile and run your java application
 
 On Linux and Mac:
 
