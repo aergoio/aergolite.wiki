@@ -1,12 +1,14 @@
 ## Ledger Nano S
 
-First you must install [aergolite-ledger-interface](https://github.com/aergoio/aergolite-ledger-interface)
+First you need to build and install the [app](https://github.com/aergoio/ledger-app-aergolite) on the device
+
+Next you must install [aergolite-ledger-interface](https://github.com/aergoio/aergolite-ledger-interface) on your computer
 
 Then:
 
 - Connect the Ledger device to the computer you will use
-- Open the AergoLite app on Ledger device
-- Open the db with blockchain enabled:
+- Open the AergoLite app on the Ledger device
+- Open the database with blockchain enabled:
 
 ```
 .open "file:test.db?blockchain=on"
