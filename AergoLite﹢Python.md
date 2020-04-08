@@ -14,7 +14,7 @@ There are mainly 2 options to make Python use the modified SQLite library contai
 LD_LIBRARY_PATH=/usr/local/lib/aergolite python app.py
 ```
 
-### B. Set the rpath in the wrapper library
+### B. Make the wrapper library use AergoLite by default
 
 For this we need patchelf:
 
@@ -27,16 +27,18 @@ make
 sudo make install
 ```
 
-To set the rpath in the wrapper library:
+Then execute this command:
 
 ```
-patchelf --set-rpath /usr/local/lib/aergolite /usr/lib/python2.7/lib-dynload/_sqlite3.so
+sudo patchelf --replace-needed libsqlite3.so.0 libaergolite.so /usr/lib/python2.7/lib-dynload/_sqlite3.so
 ```
+
+> *Note:* The `_sqlite3.so` name will be slightly different depending on your platform.
 
 To check if it was successful:
 
 ```
-objdump -p /usr/lib/python2.7/lib-dynload/_sqlite3.so | grep RPATH
+objdump -p /usr/lib/python2.7/lib-dynload/_sqlite3.so | grep NEEDED
 ```
 
 
@@ -47,13 +49,13 @@ The OSX does not allow to modify the pre-installed Python libraries so we need t
 After installing it, change the SQLite library path in the wrapper:
 
 ```
-sudo install_name_tool -change /usr/lib/libsqlite3.dylib /usr/local/lib/aergolite/libsqlite3.dylib /Library/Python/2.7/site-packages/pysqlite2/_sqlite3.so
+sudo install_name_tool -change /usr/lib/libsqlite3.dylib /usr/local/lib/libaergolite.dylib /Library/Python/2.7/site-packages/pysqlite2/_sqlite3.so
 ```
 
 Or:
 
 ```
-sudo install_name_tool -change /usr/lib/libsqlite3.dylib /usr/local/lib/libaergolite.dylib /Library/Python/2.7/site-packages/pysqlite2/_sqlite3.so
+sudo install_name_tool -change /usr/lib/libsqlite3.dylib /usr/local/lib/aergolite/libsqlite3.dylib /Library/Python/2.7/site-packages/pysqlite2/_sqlite3.so
 ```
 
 To check if it worked:
