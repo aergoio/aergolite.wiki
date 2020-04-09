@@ -78,20 +78,36 @@ Example code:
 
 ```python
 import platform
-
+import time
 if platform.system() == "Darwin":
-    import pysqlite2.dbapi2 as sqlite3
+  import pysqlite2.dbapi2 as sqlite3
 else:
-    import sqlite3
+  import sqlite3
 
 sqlite_version = "3.27.2"
-
 if sqlite3.sqlite_version != sqlite_version:
-    print "wrong SQLite version. expected: " + sqlite_version + " found: " + sqlite3.sqlite_version
-    import sys
-    sys.exit(1)
+  print "wrong SQLite version. expected: " + sqlite_version + " found: " + sqlite3.sqlite_version
+  import sys
+  sys.exit(1)
 
-conn = sqlite3.connect('file:data.db?blockchain=on&discovery=ip_address:port')
+conn = sqlite3.connect('file:data.db?blockchain=on&discovery=local:4329')
+
+cur = conn.cursor()
+
+cur.execute("pragma blockchain_status")
+print cur.fetchone()[0]
+
+print "waiting approval..."
+while True:
+  cur.execute("pragma nodes")
+  if cur.fetchone()[8] != "yes": break
+  time.sleep(60)
+print "OK. this node is part of the blockchain network"
+
+cur.execute("select * from sqlite_master where type='table'")
+print cur.fetchall()
+
+conn.close()
 ```
 
 Signing a transaction from the blockchain admin:
