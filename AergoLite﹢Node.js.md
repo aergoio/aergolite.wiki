@@ -24,6 +24,8 @@ npm install better-sqlite3 --build-from-source --sqlite3=/path/to/aergolite/amal
 
 5. Patch the executable:
 
+> *Note:* another option would be to update the gyp file to include the dependencies on the binary at build time.
+
 #### On Linux
 
 Clone, compile and install [patchelf](https://github.com/NixOS/patchelf)
@@ -32,7 +34,6 @@ Then run:
 
 ```
 cd node_modules/better-sqlite3/build/Release/
-patchelf  --add-needed  libuv.so  better_sqlite3.node
 patchelf  --add-needed  libbinn.so  better_sqlite3.node
 patchelf  --add-needed  libsecp256k1-vrf.so  better_sqlite3.node
 patchelf  --set-rpath  /usr/local/lib/  better_sqlite3.node
@@ -53,7 +54,6 @@ Patch using these commands:
 
 ```
 cd node_modules/better-sqlite3/build/Release/
-path/to/insert_dylib  --inplace  /usr/local/lib/libuv.dylib  better_sqlite3.node
 path/to/insert_dylib  --inplace  /usr/local/lib/libbinn.dylib  better_sqlite3.node
 path/to/insert_dylib  --inplace  /usr/local/lib/libsecp256k1-vrf.dylib  better_sqlite3.node
 cd -
