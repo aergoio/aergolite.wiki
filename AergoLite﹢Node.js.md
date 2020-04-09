@@ -75,8 +75,28 @@ const options = { verbose: console.log };
 const uri = 'file:test.db?blockchain=on&discovery=local:4329';
 const db = require('better-sqlite3')(uri, options);
 
-const res = db.prepare('PRAGMA blockchain_status').get();
+res = db.prepare('PRAGMA blockchain_status').get();
 console.log(res);
+
+const timer = setInterval(function(){
+  res = db.prepare('PRAGMA nodes').get();
+  console.log(res);
+  if (res.external != 'yes') {
+    clearInterval(timer);
+    onDbReady();
+  }
+}, 1000);
+
+function onDbReady() {
+
+  console.log('OK. this node is part of the blockchain network');
+
+  setTimeout(function(){
+    console.log('closing...');
+    db.close();
+  }, 2000);
+
+}
 ```
 
 Signing a transaction from the blockchain admin:
