@@ -13,10 +13,10 @@ make amalgamation
 3. Install better-sqlite3 using the AergoLite amalgamation
 
 ```
-npm install better-sqlite3 --sqlite3=/path/to/aergolite/amalgamation/
+npm install better-sqlite3 --build-from-source --sqlite3=/path/to/aergolite/amalgamation/
 ```
 
-4. Comment line 14 of `node_modules/better-sqlite3/lib/database.js`:
+4. Comment line 15 of `node_modules/better-sqlite3/lib/database.js`:
 
 ```
   //if (filename.toLowerCase().startsWith('file:')) throw new TypeError('URI filenames are reserved for internal use only');
@@ -31,10 +31,10 @@ Clone, compile and install [patchelf](https://github.com/NixOS/patchelf)
 Then run:
 
 ```
-cd node_modules/better-sqlite3/build/
-patchelf  --add-needed  libuv.dylib  better_sqlite3.node
-patchelf  --add-needed  libbinn.dylib  better_sqlite3.node
-patchelf  --add-needed  libsecp256k1.dylib  better_sqlite3.node
+cd node_modules/better-sqlite3/build/Release/
+patchelf  --add-needed  libuv.so  better_sqlite3.node
+patchelf  --add-needed  libbinn.so  better_sqlite3.node
+patchelf  --add-needed  libsecp256k1-vrf.so  better_sqlite3.node
 patchelf  --set-rpath  /usr/local/lib/  better_sqlite3.node
 cd -
 ```
@@ -42,7 +42,7 @@ cd -
 Verify using:
 
 ```
-ldd node_modules/better-sqlite3/build/better_sqlite3.node
+ldd node_modules/better-sqlite3/build/Release/better_sqlite3.node
 ```
 
 #### On Mac
@@ -52,17 +52,17 @@ Clone and compile the [insert_dylib](https://github.com/Tyilo/insert_dylib)
 Patch using these commands:
 
 ```
-cd node_modules/better-sqlite3/build/
+cd node_modules/better-sqlite3/build/Release/
 path/to/insert_dylib  --inplace  /usr/local/lib/libuv.dylib  better_sqlite3.node
 path/to/insert_dylib  --inplace  /usr/local/lib/libbinn.dylib  better_sqlite3.node
-path/to/insert_dylib  --inplace  /usr/local/lib/libsecp256k1.dylib  better_sqlite3.node
+path/to/insert_dylib  --inplace  /usr/local/lib/libsecp256k1-vrf.dylib  better_sqlite3.node
 cd -
 ```
 
 Verify using:
 
 ```
-otool -L node_modules/better-sqlite3/build/better_sqlite3.node
+otool -L node_modules/better-sqlite3/build/Release/better_sqlite3.node
 ```
 
 
