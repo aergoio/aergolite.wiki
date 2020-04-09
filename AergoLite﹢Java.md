@@ -8,9 +8,7 @@ Here are the steps to use it:
 
 The `jar` file can be downloaded from [here](https://github.com/Willena/sqlite-jdbc-crypt/releases)
 
-You may also need the [JSON parser](http://litesync.io/json-20140107.jar)
-
-Put them on the same folder as your java/class files.
+Put it on the same folder as your java/class files.
 
 ### 3. Compile a native AergoLite wrapper
 
@@ -21,27 +19,32 @@ cd ..
 git clone --depth=1 https://github.com/aergoio/aergolite-jdbc
 cd aergolite-jdbc
 make native SQLITE_SOURCE="/path/to/aergolite/amalgamation"
+pwd
 cd ..
 ```
+
+Take note of the above printed path. It will be used in the code bellow.
 
 ### 4. Compile and run your java application
 
 On Linux and Mac:
 
 ```
-javac -classpath ".:sqlite-jdbc-3.30.1.jar:json-20140107.jar" <your_app.java>
-java -classpath ".:sqlite-jdbc-3.30.1.jar:json-20140107.jar" <your_app>
+javac -classpath ".:sqlite-jdbc-3.31.1.jar" <your_app.java>
+java -classpath ".:sqlite-jdbc-3.31.1.jar" <your_app>
 ```
 
 On Windows:
 
 ```
-javac -classpath ".;sqlite-jdbc-3.30.1.jar;json-20140107.jar" <your_app.java>
-java -classpath ".;sqlite-jdbc-3.30.1.jar;json-20140107.jar" <your_app>
+javac -classpath ".;sqlite-jdbc-3.31.1.jar" <your_app.java>
+java -classpath ".;sqlite-jdbc-3.31.1.jar" <your_app>
 ```
 
 
 ### Example code
+
+Replace `/path/to/libsqlitejdbc` by the path you took note above.
 
 ```java
 import java.sql.Connection;
@@ -49,7 +52,6 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import org.json.*;
 
 public class Node2 {
 
@@ -65,29 +67,35 @@ public class Node2 {
       String uri = "file:data.db?blockchain=on&discovery=127.0.0.1:1234";
       connection = DriverManager.getConnection("jdbc:sqlite:" + uri);
 
-      // print some text
+      // print the status
       System.out.println("the local database is open");
 
       Statement statement = connection.createStatement();
-      // check if the tables were created
+      ResultSet rs;
+      String result;
+
+      // check if the db connection is using AergoLite
+      rs = statement.executeQuery("PRAGMA blockchain_status");
+      rs.next();
+      result = rs.getString(1);
+      System.out.println("status: " + result);
+
+      // check if this node is allowed on the blockchain network
+      System.out.print("waiting approval... ");
       while (true) {
-        ResultSet rs = statement.executeQuery("PRAGMA blockchain_status");
+        rs = statement.executeQuery("PRAGMA nodes");
         rs.next();
-        String result = rs.getString(1);
-        System.out.println("status: " + result);
-        JSONObject obj = new JSONObject(result);
-        if (obj.getInt("blockchain.last_block") > 1) break;
-        Thread.sleep(3000);
+        result = rs.getString(9);
+        if (!result.equals("yes")) break;
+        Thread.sleep(1000);
       }
+      System.out.println("OK. this node is part of the blockchain network");
 
-      // print some text
-      System.out.println("block 2 applied. listing devices");
-
-      ResultSet rs = statement.executeQuery("select * from devices");
+      // execute some query
+      rs = statement.executeQuery("select * from products");
       while (rs.next()) {
-        // read the result set
-        System.out.println("name = " + rs.getString("name"));
         System.out.println("id = " + rs.getInt("id"));
+        System.out.println("name = " + rs.getString("name"));
       }
 
       // keep the app open
