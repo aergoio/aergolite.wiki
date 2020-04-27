@@ -16,13 +16,7 @@ make amalgamation
 npm install better-sqlite3 --build-from-source --sqlite3=/path/to/aergolite/amalgamation/
 ```
 
-4. Comment line 15 of `node_modules/better-sqlite3/lib/database.js`:
-
-```
-  //if (filename.toLowerCase().startsWith('file:')) throw new TypeError('URI filenames are reserved for internal use only');
-```
-
-5. Patch the executable:
+4. Patch the executable:
 
 > *Note:* another option would be to update the gyp file to include the dependencies on the binary at build time.
 
@@ -54,8 +48,8 @@ Patch using these commands:
 
 ```
 cd node_modules/better-sqlite3/build/Release/
-path/to/insert_dylib  --inplace  /usr/local/lib/libbinn.dylib  better_sqlite3.node
-path/to/insert_dylib  --inplace  /usr/local/lib/libsecp256k1-vrf.dylib  better_sqlite3.node
+insert_dylib  --inplace  /usr/local/lib/libbinn.dylib  better_sqlite3.node
+insert_dylib  --inplace  /usr/local/lib/libsecp256k1-vrf.dylib  better_sqlite3.node
 cd -
 ```
 
