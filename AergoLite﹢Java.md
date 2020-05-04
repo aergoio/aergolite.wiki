@@ -1,50 +1,30 @@
-We can use a modified version of the [SQLite JDBC Driver](https://github.com/xerial/sqlite-jdbc) to interface with AergoLite
+The [AergoLite JDBC Driver](https://github.com/aergoio/aergolite-jdbc) is based on the [SQLite JDBC Driver](https://github.com/xerial/sqlite-jdbc)
 
-Here are the steps to use it:
-
-### 1. Install AergoLite on your computer
-
-### 2. Download the modified JDBC driver
-
-The `jar` file can be downloaded from [here](https://github.com/Willena/sqlite-jdbc-crypt/releases)
+The `jar` file can be downloaded from [here](https://github.com/aergoio/aergolite-jdbc/releases)
 
 Put it on the same folder as your java/class files.
 
-### 3. Compile a native AergoLite wrapper
 
-```
-cd aergolite
-make amalgamation
-cd ..
-git clone --depth=1 https://github.com/aergoio/aergolite-jdbc
-cd aergolite-jdbc
-make native SQLITE_SOURCE="/path/to/aergolite/amalgamation"
-pwd
-cd ..
-```
+### Using
 
-Take note of the above printed path. It will be used in the code bellow.
-
-### 4. Compile and run your java application
+Compile and run your java application with the commands:
 
 On Linux and Mac:
 
 ```
-javac -classpath ".:sqlite-jdbc-3.31.1.jar" <your_app.java>
-java -classpath ".:sqlite-jdbc-3.31.1.jar" <your_app>
+javac -classpath ".:sqlite-jdbc-3.27.2.jar" <your_app.java>
+java -classpath ".:sqlite-jdbc-3.27.2.jar" <your_app>
 ```
 
 On Windows:
 
 ```
-javac -classpath ".;sqlite-jdbc-3.31.1.jar" <your_app.java>
-java -classpath ".;sqlite-jdbc-3.31.1.jar" <your_app>
+javac -classpath ".;sqlite-jdbc-3.27.2.jar" <your_app.java>
+java -classpath ".;sqlite-jdbc-3.27.2.jar" <your_app>
 ```
 
 
 ### Example code
-
-Replace `/path/to/libsqlitejdbc` by the path you took note above.
 
 ```java
 import java.sql.Connection;
@@ -59,9 +39,6 @@ public class Node2 {
     Connection connection = null;
 
     try {
-      // set the path to and name of the generated native driver
-      System.setProperty("org.sqlite.lib.path", "/path/to/libsqlitejdbc");
-      System.setProperty("org.sqlite.lib.name", "libsqlitejdbc.jnilib");
 
       // create a database connection
       String uri = "file:data.db?blockchain=on&discovery=127.0.0.1:1234";
@@ -158,4 +135,41 @@ Receiving notification of local db update:
           result();
         }
       });
+```
+
+
+------------------
+
+## Troubleshooting
+
+If your platform or architecture is not supported on the jar you can follow these steps:
+
+### 1. Install AergoLite on your computer
+
+### 2. Compile a native AergoLite wrapper
+
+```
+cd aergolite
+make amalgamation
+cd ..
+git clone --depth=1 https://github.com/aergoio/aergolite-jdbc
+cd aergolite-jdbc
+make native SQLITE_SOURCE="/path/to/aergolite/amalgamation"
+pwd
+cd ..
+```
+
+Take note of the above printed path. It will be used in the code bellow.
+
+### 3. Add these 2 lines on your java application
+
+Put these lines at the beginning of the application. They must be executed before
+the database connection is open.
+
+Replace `/path/to/libsqlitejdbc` by the path you took note above.
+
+```java
+      // set the path to and name of the generated native driver
+      System.setProperty("org.sqlite.lib.path", "/path/to/libsqlitejdbc");
+      System.setProperty("org.sqlite.lib.name", "libsqlitejdbc.jnilib");
 ```
