@@ -1,73 +1,23 @@
-Using the [better-sqlite3](https://github.com/JoshuaWise/better-sqlite3) wrapper
+On Node.js we use the [better-sqlite3-aergolite](https://github.com/aergoio/better-sqlite3-aergolite) wrapper
 
-Here are the steps to use it:
+It is based on [better-sqlite3](https://github.com/JoshuaWise/better-sqlite3)
 
-1. Install AergoLite on your computer
 
-2. Build the amalgamation
-
-```
-make amalgamation
-```
-
-3. Install better-sqlite3 using the AergoLite amalgamation
+## Installation
 
 ```
-npm install better-sqlite3 --build-from-source --sqlite3=/path/to/aergolite/amalgamation/
-```
-
-4. Patch the executable:
-
-> *Note:* another option would be to update the gyp file to include the dependencies on the binary at build time.
-
-#### On Linux
-
-Clone, compile and install [patchelf](https://github.com/NixOS/patchelf)
-
-Then run:
-
-```
-cd node_modules/better-sqlite3/build/Release/
-patchelf  --add-needed  libbinn.so  better_sqlite3.node
-patchelf  --add-needed  libsecp256k1-vrf.so  better_sqlite3.node
-patchelf  --set-rpath  /usr/local/lib/  better_sqlite3.node
-cd -
-```
-
-Verify using:
-
-```
-ldd node_modules/better-sqlite3/build/Release/better_sqlite3.node
-```
-
-#### On Mac
-
-Clone and compile the [insert_dylib](https://github.com/Tyilo/insert_dylib)
-
-Patch using these commands:
-
-```
-cd node_modules/better-sqlite3/build/Release/
-insert_dylib  --inplace  /usr/local/lib/libbinn.dylib  better_sqlite3.node
-insert_dylib  --inplace  /usr/local/lib/libsecp256k1-vrf.dylib  better_sqlite3.node
-cd -
-```
-
-Verify using:
-
-```
-otool -L node_modules/better-sqlite3/build/Release/better_sqlite3.node
+npm install better-sqlite3-aergolite
 ```
 
 
-## Using
+## Usage
 
 Here is a sample script:
 
 ```node.js
 const options = { verbose: console.log };
 const uri = 'file:test.db?blockchain=on&discovery=local:4329';
-const db = require('better-sqlite3')(uri, options);
+const db = require('better-sqlite3-aergolite')(uri, options);
 
 res = db.prepare('PRAGMA blockchain_status').get();
 console.log(res);
@@ -119,4 +69,25 @@ db.function('update_notification', function(unused){
   console.log("update received")
   return null
 });
+```
+
+
+------------------
+
+## Troubleshooting
+
+If there is no pre-compiled binary for your platform it is possible to compile from the sources:
+
+1. Install AergoLite on your computer
+
+2. Build the amalgamation
+
+```
+make amalgamation
+```
+
+3. Install the wrapper using the amalgamation
+
+```
+npm install better-sqlite3-aergolite --build-from-source --sqlite3=/path/to/aergolite/amalgamation/
 ```
