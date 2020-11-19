@@ -41,7 +41,8 @@ public class Node2 {
     try {
 
       // create a database connection
-      String uri = "file:data.db?blockchain=on&discovery=127.0.0.1:1234";
+      String admin_pubkey = "Am...";
+      String uri = "file:data.db?blockchain=on&discovery=127.0.0.1:1234&password=test&admin=" + admin_pubkey;
       connection = DriverManager.getConnection("jdbc:sqlite:" + uri);
 
       // print the status
@@ -60,13 +61,13 @@ public class Node2 {
       // check if this node is allowed on the blockchain network
       System.out.print("waiting approval... ");
       while (true) {
-        rs = statement.executeQuery("PRAGMA nodes");
+        rs = statement.executeQuery("PRAGMA db_is_ready");
         rs.next();
-        result = rs.getString(9);
-        if (!result.equals("yes")) break;
+        result = rs.getString(1);
+        if (!result.equals("1")) break;
         Thread.sleep(1000);
       }
-      System.out.println("OK. this node is part of the blockchain network");
+      System.out.println("OK. this node is part of the blockchain network and it is ready");
 
       // execute some query
       rs = statement.executeQuery("select * from products");

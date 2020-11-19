@@ -86,26 +86,27 @@ else:
 
 sqlite_version = "3.27.2"
 if sqlite3.sqlite_version != sqlite_version:
-  print "wrong SQLite version. expected: " + sqlite_version + " found: " + sqlite3.sqlite_version
+  print("wrong SQLite version. expected: " + sqlite_version + " found: " + sqlite3.sqlite_version)
   import sys
   sys.exit(1)
 
-conn = sqlite3.connect('file:data.db?blockchain=on&discovery=local:4329')
+admin_pubkey = 'Am...'
+conn = sqlite3.connect('file:data.db?blockchain=on&discovery=local:4329&password=test&admin=' + admin_pubkey)
 
 cur = conn.cursor()
 
 cur.execute("pragma blockchain_status")
-print cur.fetchone()[0]
+print(cur.fetchone()[0])
 
-print "waiting approval..."
+print("waiting approval...")
 while True:
-  cur.execute("pragma nodes")
-  if cur.fetchone()[8] != "yes": break
+  cur.execute("pragma db_is_ready")
+  if cur.fetchone()[0] == 1: break
   time.sleep(60)
-print "OK. this node is part of the blockchain network"
+print("OK. this node is part of the blockchain network")
 
 cur.execute("select * from sqlite_master where type='table'")
-print cur.fetchall()
+print(cur.fetchall())
 
 conn.close()
 ```

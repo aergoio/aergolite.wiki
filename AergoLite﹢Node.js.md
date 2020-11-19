@@ -16,16 +16,15 @@ Here is a sample script:
 
 ```node.js
 const options = { verbose: console.log };
-const uri = 'file:test.db?blockchain=on&discovery=local:4329';
+const uri = 'file:test.db?blockchain=on&discovery=local:4329&password=test&admin=Am...';
 const db = require('better-sqlite3-aergolite')(uri, options);
 
 res = db.prepare('PRAGMA blockchain_status').get();
 console.log(res);
 
 const timer = setInterval(function(){
-  res = db.prepare('PRAGMA nodes').get();
-  console.log(res);
-  if (res.external != 'yes') {
+  res = db.prepare('PRAGMA db_is_ready').get();
+  if (res.db_is_ready) {
     clearInterval(timer);
     onDbReady();
   }
