@@ -12,15 +12,15 @@ Compile and run your java application with the commands:
 On Linux and Mac:
 
 ```
-javac -classpath ".:sqlite-jdbc-3.27.2.jar" <your_app.java>
-java -classpath ".:sqlite-jdbc-3.27.2.jar" <your_app>
+javac -classpath ".:aergolite-jdbc-3.27.2.jar" <your_app.java>
+java -classpath ".:aergolite-jdbc-3.27.2.jar" <your_app>
 ```
 
 On Windows:
 
 ```
-javac -classpath ".;sqlite-jdbc-3.27.2.jar" <your_app.java>
-java -classpath ".;sqlite-jdbc-3.27.2.jar" <your_app>
+javac -classpath ".;aergolite-jdbc-3.27.2.jar" <your_app.java>
+java -classpath ".;aergolite-jdbc-3.27.2.jar" <your_app>
 ```
 
 
