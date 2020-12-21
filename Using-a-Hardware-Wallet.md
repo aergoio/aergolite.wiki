@@ -2,7 +2,7 @@
 
 First you need to build and install the [app](https://github.com/aergoio/ledger-app-aergolite) on the device
 
-Next you must install [aergolite-ledger-interface](https://github.com/aergoio/aergolite-ledger-interface) on your computer
+Next you must install [libaergo](https://github.com/aergoio/libaergo) on your computer
 
 Then:
 
