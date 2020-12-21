@@ -4,10 +4,8 @@ Here are some examples of how to bootstrap an AergoLite blockchain network:
 ## Using a Hardware Wallet
 
 * Install AergoLite on a computer for managing the network
-* Install the [AergoLite Ledger app](https://github.com/aergoio/ledger-app-aergolite) on the Nano S
-* Open the SQLite shell
-* Connect the Nano S and run: `pragma ledger=on`
-* Copy the public key
+* Follow [the instructions](https://github.com/aergoio/aergolite/wiki/Using-a-Hardware-Wallet)
+to install the Ledger app and to get the public key from the Ledger device
 
 Then:
 * Create your application
