@@ -1,5 +1,3 @@
-# Bootstrapping
-
 Here are some examples of how to bootstrap an AergoLite blockchain network:
 
 
