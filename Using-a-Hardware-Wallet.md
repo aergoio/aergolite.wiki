@@ -8,7 +8,7 @@ Then:
 
 - Connect the Ledger device to the computer you will use
 - Open the AergoLite app on the Ledger device
-- Open the database with blockchain enabled:
+- Open a database with blockchain enabled (on the SQLite shell):
 
 ```
 .open "file:test.db?blockchain=on"
