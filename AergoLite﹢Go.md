@@ -19,14 +19,31 @@ package main
 
 import (
   "database/sql"
-  _ "github.com/aergoio/go-aergolite"
+  sqlite "github.com/aergoio/go-aergolite"
   "github.com/buger/jsonparser"
   "time"
+  "strconv"
 )
 
 func main() {
+
+  sql.Register("sqlite3_custom", &sqlite.SQLiteDriver{
+    ConnectHook: func(conn *sqlite.SQLiteConn) error {
+      if err := conn.RegisterFunc("on_sign_transaction", on_sign_transaction, true); err != nil {
+        return err
+      }
+      if err := conn.RegisterFunc("transaction_notification", on_transaction, true); err != nil {
+        return err
+      }
+      if err := conn.RegisterFunc("update_notification", on_update, true); err != nil {
+        return err
+      }
+      return nil
+    },
+  })
+
   // open the database
-  db, err := sql.Open("sqlite3", "file:test.db?blockchain=on&discovery=local:4329&password=test")
+  db, err := sql.Open("sqlite3_custom", "file:test.db?blockchain=on&discovery=local:4329&password=test")
   if err != nil {
     println("failed to open the database: " + err.Error())
     return
@@ -58,5 +75,22 @@ func main() {
   // now we can access the db
   println("OK, ready!")
 
+}
+
+// Signing a transaction from the blockchain admin
+func on_sign_transaction(data string) string {
+  //signature = sign(data, privkey)
+  //return hex.EncodeToString(pubkey) + ":" + hex.EncodeToString(signature)
+  return ""
+}
+
+// Receiving a notification of a processed transaction
+func on_transaction(nonce uint64, status string) {
+  println("transaction " + strconv.FormatUint(nonce,10) + ": " + status)
+}
+
+// Receiving notification of local db update
+func on_update() {
+  println("event: the db was updated")
 }
 ```
